@@ -1,0 +1,88 @@
+<div class="admin-header">
+  <h2>Admin Panel</h2>
+  <button mat-raised-button color="primary" (click)="showForm = !showForm">
+    <mat-icon>{{ showForm ? 'close' : 'add' }}</mat-icon>
+    {{ showForm ? 'Cancel' : 'Add Slot' }}
+  </button>
+</div>
+
+<mat-card *ngIf="showForm" class="form-card">
+  <mat-card-header>
+    <mat-card-title>New Time Slot</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="slotForm" (ngSubmit)="createSlot()" class="slot-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" placeholder="e.g. Morning Session" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category">
+          <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Start Time</mat-label>
+        <input matInput type="datetime-local" formControlName="start_time" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>End Time</mat-label>
+        <input matInput type="datetime-local" formControlName="end_time" />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="saving || slotForm.invalid">
+        Create Slot
+      </button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<div *ngIf="loading" class="spinner-wrap">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<mat-card *ngIf="!loading">
+  <mat-card-header>
+    <mat-card-title>All Time Slots ({{ slots.length }})</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <table mat-table [dataSource]="slots" class="full-width">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let s">{{ s.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Category</th>
+        <td mat-cell *matCellDef="let s">{{ s.category }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="start_time">
+        <th mat-header-cell *matHeaderCellDef>Start</th>
+        <td mat-cell *matCellDef="let s">{{ formatDate(s.start_time) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="end_time">
+        <th mat-header-cell *matHeaderCellDef>End</th>
+        <td mat-cell *matCellDef="let s">{{ formatDate(s.end_time) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="booked_by">
+        <th mat-header-cell *matHeaderCellDef>Booked By</th>
+        <td mat-cell *matCellDef="let s">
+          <span *ngIf="s.booked_by_username" class="booked-chip">{{ s.booked_by_username }}</span>
+          <span *ngIf="!s.booked_by_username" class="available-chip">Available</span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div *ngIf="slots.length === 0" class="no-data">No slots created yet.</div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,127 @@
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+
+  h2 { margin: 0; }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-label {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 200px;
+  text-align: center;
+}
+
+.category-filter {
+  width: 140px;
+  margin-left: 16px;
+}
+
+.spinner-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.day-col {
+  min-width: 130px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.day-header {
+  background: #3f51b5;
+  color: white;
+  padding: 8px;
+  text-align: center;
+  border-radius: 4px 4px 0 0;
+
+  .day-name { display: block; font-weight: 600; font-size: 13px; }
+  .day-date { display: block; font-size: 12px; opacity: 0.85; }
+}
+
+.slot-list {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 80px;
+}
+
+.slot-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px;
+  background: #fff;
+  transition: box-shadow 0.2s;
+
+  &:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+  &.booked {
+    background: #fafafa;
+    border-color: #bdbdbd;
+    opacity: 0.85;
+  }
+
+  &.my-booking {
+    border-color: #3f51b5;
+    background: #e8eaf6;
+    opacity: 1;
+  }
+}
+
+.slot-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.slot-cat {
+  margin-bottom: 4px;
+  mat-chip { font-size: 11px; height: 22px; }
+}
+
+.slot-time {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.slot-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #e53935;
+  margin-bottom: 4px;
+
+  .status-icon { font-size: 14px; height: 14px; width: 14px; }
+}
+
+.action-btn {
+  width: 100%;
+  font-size: 12px;
+}
+
+.no-slots {
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
+  padding: 16px 0;
+}

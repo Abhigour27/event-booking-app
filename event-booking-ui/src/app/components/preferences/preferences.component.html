@@ -1,0 +1,28 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>My Preferences</mat-card-title>
+    <mat-card-subtitle>Select event categories you are interested in</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="category-list">
+      <mat-card
+        *ngFor="let cat of categories"
+        class="category-card"
+        [class.selected]="isSelected(cat)"
+        (click)="toggle(cat)">
+        <mat-card-content>
+          <mat-checkbox [checked]="isSelected(cat)" (click)="$event.stopPropagation()">
+            {{ cat }}
+          </mat-checkbox>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="save()" [disabled]="saving">
+      Save Preferences
+    </button>
+  </mat-card-actions>
+</mat-card>

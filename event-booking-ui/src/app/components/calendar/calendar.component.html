@@ -1,0 +1,80 @@
+<div class="calendar-header">
+  <h2>Calendar</h2>
+
+  <div class="controls">
+    <button mat-icon-button (click)="prevWeek()" matTooltip="Previous week">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <span class="week-label">{{ weekRangeLabel }}</span>
+    <button mat-icon-button (click)="nextWeek()" matTooltip="Next week">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <mat-form-field appearance="outline" class="category-filter">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (ngModelChange)="onCategoryChange()">
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</div>
+
+<div *ngIf="loading" class="spinner-wrap">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div class="week-grid" *ngIf="!loading">
+  <div class="day-col" *ngFor="let day of weekDays">
+    <div class="day-header">
+      <span class="day-name">{{ day | date:'EEE' }}</span>
+      <span class="day-date">{{ day | date:'d MMM' }}</span>
+    </div>
+
+    <div class="slot-list">
+      <ng-container *ngIf="getSlotsForDay(day).length > 0; else noSlots">
+        <div
+          *ngFor="let slot of getSlotsForDay(day)"
+          class="slot-card"
+          [class.booked]="slot.is_booked"
+          [class.my-booking]="isMyBooking(slot)">
+
+          <div class="slot-title">{{ slot.title }}</div>
+          <div class="slot-cat">
+            <mat-chip-listbox>
+              <mat-chip>{{ slot.category }}</mat-chip>
+            </mat-chip-listbox>
+          </div>
+          <div class="slot-time">
+            {{ formatTime(slot.start_time) }} – {{ formatTime(slot.end_time) }}
+          </div>
+
+          <div class="slot-status" *ngIf="slot.is_booked">
+            <mat-icon class="status-icon">person</mat-icon>
+            <span *ngIf="isMyBooking(slot)">You</span>
+            <span *ngIf="!isMyBooking(slot)">Taken</span>
+          </div>
+
+          <div class="slot-actions">
+            <button
+              mat-raised-button color="primary"
+              *ngIf="!slot.is_booked"
+              (click)="book(slot)"
+              class="action-btn">
+              Sign Up
+            </button>
+            <button
+              mat-stroked-button color="warn"
+              *ngIf="isMyBooking(slot)"
+              (click)="unbook(slot)"
+              class="action-btn">
+              Unsubscribe
+            </button>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #noSlots>
+        <div class="no-slots">No events</div>
+      </ng-template>
+    </div>
+  </div>
+</div>

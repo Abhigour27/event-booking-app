@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+*.sqlite3
+
+# Django
+backend/db.sqlite3
+
+# Node
+event-booking-ui/node_modules/
+event-booking-ui/dist/
+
+# Misc
+.env
+.DS_Store
+*.log

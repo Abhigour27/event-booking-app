@@ -1,0 +1,14 @@
+<mat-toolbar color="primary" *ngIf="auth.isLoggedIn()">
+  <span>Event Booking</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/calendar">Calendar</button>
+  <button mat-button routerLink="/preferences">Preferences</button>
+  <button mat-button routerLink="/admin" *ngIf="auth.currentUser?.is_admin">Admin</button>
+  <button mat-icon-button (click)="auth.logout()" matTooltip="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>
