@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 *.pyo
 venv/
-*.sqlite3
 
 # Django
 backend/db.sqlite3
@@ -11,6 +10,7 @@ backend/db.sqlite3
 # Node
 event-booking-ui/node_modules/
 event-booking-ui/dist/
+event-booking-ui/.angular/
 
 # Misc
 .env
